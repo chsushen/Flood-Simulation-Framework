@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Flood Simulation</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body style="margin:0;">
+<script>
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, window.innerWidth/window.innerHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer();
+renderer.setSize(window.innerWidth, window.innerHeight);
+document.body.appendChild(renderer.domElement);
+
+// terrain
+const geometry = new THREE.PlaneGeometry(10,10,50,50);
+const material = new THREE.MeshBasicMaterial({color:0x228B22, wireframe:true});
+const plane = new THREE.Mesh(geometry, material);
+plane.rotation.x = -Math.PI/2;
+scene.add(plane);
+
+// water layer
+const waterGeo = new THREE.PlaneGeometry(10,10,50,50);
+const waterMat = new THREE.MeshBasicMaterial({color:0x0000ff, wireframe:true});
+const water = new THREE.Mesh(waterGeo, waterMat);
+water.rotation.x = -Math.PI/2;
+water.position.y = 0.1;
+scene.add(water);
+
+camera.position.z = 5;
+camera.position.y = 5;
+camera.lookAt(0,0,0);
+
+function animate() {
+  requestAnimationFrame(animate);
+  water.position.y += 0.001; // simulate rising water
+  renderer.render(scene, camera);
+}
+animate();
+</script>
+</body>
+</html>
