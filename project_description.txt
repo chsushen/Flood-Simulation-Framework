@@ -1,0 +1,7 @@
+Project: Interactive Flood Simulation Framework
+
+This project simulates flood dynamics using physics-based modeling and shallow water equations.
+
+The system models environmental factors such as water flow, terrain interaction, infiltration, and friction. It provides real-time visualization of flood behavior using 3D rendering techniques.
+
+The goal of this project is to combine physical modeling with computational simulation for understanding flood dynamics in environmental systems.
